@@ -1,265 +1,205 @@
-
 # FireRisk Madrid | DataMad 2026
 
-### Análisis predictivo de incendios forestales y distribución inteligente de recursos
+**Wildfire Risk Prediction & Resource Planning**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Python](https://img.shields.io/badge/Python%203-D4E5F7?style=flat-square&logo=python&logoColor=365C80)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-F7D5E3?style=flat-square)
+![DataMad](https://img.shields.io/badge/DataMad%202026-E5DAF5?style=flat-square)
 
+FireRisk Madrid is a project from the DataMad 2026 Datathon focused on wildfire prevention in the Community of Madrid through data analysis and machine learning.
 
-> 179 municipios, recursos limitados y una pregunta: ¿cómo podemos utilizar los datos para anticiparnos a los incendios forestales?
+The idea behind the project was to combine historical wildfire records, weather data, territorial information and climate simulations to estimate wildfire risk in different municipalities and help plan the distribution of preventive resources.
 
-## Sobre el proyecto
+[View project presentation](./FireRisk-DATAMAD-PRESENTACIÓN.pdf)
 
-**FireRisk Madrid** es un proyecto desarrollado durante el hackathon **DataMad 2026**, cuyo objetivo es contribuir a la prevención de incendios forestales en la Comunidad de Madrid mediante el análisis de datos, el aprendizaje automático y la visualización interactiva de información.
-
-La plataforma integra datos históricos de incendios, información meteorológica, variables territoriales y simulaciones climáticas para estimar el riesgo de incendios a nivel municipal y facilitar la planificación de los recursos preventivos disponibles.
-
-El proyecto busca transformar grandes volúmenes de información en una herramienta accesible que permita tomar decisiones fundamentadas en datos.
- [Ver presentación del proyecto](FireRisk-DATAMAD-PRESENTACIÓN.pdf)
-
-![Mapa interactivo de FireRisk Madrid](docs/demo/home.png)
+![FireRisk Madrid](./docs/demo/home.png)
 
 ---
 
-## Problemática
+## Problem & Objectives
 
-Los incendios forestales representan una importante amenaza ambiental, social y económica.
+Wildfires are a major environmental problem, and the resources available for prevention are limited. Our goal was to explore how data could help identify municipalities that need more attention and improve preventive planning.
 
-La disponibilidad limitada de recursos destinados a la prevención plantea la necesidad de identificar qué municipios requieren una mayor atención y cómo distribuir dichos recursos de manera eficiente.
+The main objectives of the project were:
 
-FireRisk Madrid propone una solución tecnológica que permite pasar de un enfoque reactivo a una planificación preventiva basada en datos.
+- Identify municipalities with higher wildfire risk.
+- Analyse historical, geographical and temporal patterns.
+- Study the relationship between weather conditions and wildfires.
+- Estimate daily and monthly wildfire risk.
+- Explore future climate scenarios.
+- Simulate the distribution of preventive resources.
+- Present the results through an interactive web application.
 
-## Objetivos
+## Project overview
 
-- Identificar los municipios con mayor riesgo de incendios forestales.
-- Analizar patrones históricos, geográficos y temporales.
-- Estudiar la relación entre las condiciones meteorológicas y la ocurrencia de incendios.
-- Desarrollar modelos de estimación del riesgo diario y mensual.
-- Analizar posibles escenarios climáticos futuros.
-- Facilitar la distribución de los recursos preventivos.
-- Apoyar la toma de decisiones mediante visualizaciones interactivas.
-
-## El proyecto en cifras
-
-| Indicador | Valor |
-|---|---:|
-| Municipios analizados | 179 |
-| Registros históricos de incendios | 5.208 |
-| Partes contrastados para el modelado | 1.052 |
-| Periodo histórico | 2006-2023 |
-| Periodo utilizado para el modelado | 2020-2023 |
-| Escenarios climáticos futuros | 2027-2030 |
-| Horizonte de previsión meteorológica | 7 días |
-
-## Metodología
-
-```mermaid
-flowchart TD
-    A[Obtención de datos] --> B[Limpieza y preprocesamiento]
-    B --> C[Integración de fuentes]
-    C --> D[Análisis exploratorio]
-    D --> E[Modelado del riesgo]
-    E --> F[Evaluación de modelos]
-    F --> G[Visualización interactiva]
-    G --> H[Planificación de recursos]
-```
-
-### 1. Obtención e integración de datos
-
-Recopilación de información procedente de diferentes fuentes abiertas:
-
-- Registros históricos de incendios forestales.
-- Datos meteorológicos.
-- Información demográfica.
-- Cartografía municipal.
-- Simulaciones climáticas.
-- Zonas de alto riesgo de incendio.
-
-### 2. Limpieza y procesamiento
-
-- Limpieza y transformación de conjuntos de datos.
-- Unificación mediante códigos municipales del INE.
-- Agregación diaria y mensual de variables meteorológicas.
-- Tratamiento de valores ausentes.
-- Integración de información geográfica y temporal.
-
-### 3. Modelado del riesgo
-
-Desarrollo de modelos estadísticos y de aprendizaje automático para estimar la probabilidad de que se registre al menos un incendio en un municipio durante un periodo determinado.
-
-Se utilizan modelos de regresión logística con regularización L2, comparando diferentes combinaciones de variables:
-
-- Frecuencia histórica de incendios.
-- Municipio.
-- Mes y variables de calendario.
-- Condiciones meteorológicas.
-- Características territoriales.
-
-### 4. Evaluación
-
-Comparación de los modelos mediante diferentes métricas:
-
-- ROC-AUC.
-- Average Precision (AP).
-- Brier Score.
-- Log Loss.
-- Precision.
-- Recall.
-- F1-Score.
-- Matriz de confusión.
-
-### 5. Visualización y planificación
-
-Integración de los resultados en una aplicación web interactiva que permite consultar el riesgo, comparar municipios y simular la distribución de recursos preventivos.
+| Indicator | Value |
+| :--- | ---: |
+| Municipalities analysed | 179 |
+| Historical wildfire records | 5,208 |
+| Verified records for modelling | 1,052 |
+| Historical period | 2006–2023 |
+| Modelling period | 2020–2023 |
+| Future climate scenarios | 2027–2030 |
+| Weather forecast horizon | 7 days |
 
 ---
 
-## Funcionalidades principales
+## Methodology
 
-### Observatorio histórico de incendios
+### 📁 01 — Data Collection & Integration
 
-Permite explorar los registros históricos de incendios forestales de los 179 municipios de la Comunidad de Madrid.
+We collected information from different open data sources, including historical wildfire records, weather data, population, municipal boundaries, climate simulations and high-risk wildfire areas.
 
-Incluye mapas interactivos, información municipal y análisis de patrones temporales.
+![Open Data](https://img.shields.io/badge/Open%20Data-D4E5F7?style=flat-square)
+![Data Collection](https://img.shields.io/badge/Data%20Collection-D4E5F7?style=flat-square)
+![Data Integration](https://img.shields.io/badge/Data%20Integration-D4E5F7?style=flat-square)
 
-![Observatorio histórico](docs/demo/home.png)
+### 📁 02 — Data Preprocessing
 
-### Perfil municipal
+Before training the models, the datasets had to be cleaned and combined.
 
-Consulta individualizada de cada municipio, permitiendo comparar su historial de incendios con las estimaciones de riesgo.
+- Data cleaning and transformation.
+- Integration using INE municipal codes.
+- Daily and monthly aggregation of weather variables.
+- Handling of missing values.
+- Integration of geographical and temporal information.
 
-![Perfil municipal](docs/demo/profile.png)
-![Perfil municipal](docs/demo/profile2.png)
+![Pandas](https://img.shields.io/badge/Pandas-D4E5F7?style=flat-square)
+![Data Cleaning](https://img.shields.io/badge/Data%20Cleaning-D4E5F7?style=flat-square)
+![Preprocessing](https://img.shields.io/badge/Preprocessing-D4E5F7?style=flat-square)
 
-### Escenarios climáticos futuros
+### 📁 03 — Risk Modelling
 
-Análisis de la posible evolución del riesgo de incendios entre 2027 y 2030 mediante simulaciones climáticas CMIP6.
+We used logistic regression with L2 regularisation to estimate the probability of at least one wildfire occurring in a municipality during a given period.
 
-Permite comparar diferentes campañas y visualizar los cambios en las estimaciones de riesgo.
+Different models were compared using combinations of the following variables:
 
-![Escenarios climáticos](docs/demo/season.png)
+- Historical wildfire frequency.
+- Municipality.
+- Month and calendar variables.
+- Weather conditions.
+- Territorial characteristics.
 
-### Previsión meteorológica
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-F7D5E3?style=flat-square)
+![Logistic Regression](https://img.shields.io/badge/Logistic%20Regression-F7D5E3?style=flat-square)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7D5E3?style=flat-square)
 
-Consulta de las previsiones meteorológicas municipales para los próximos siete días.
+### 📁 04 — Model Evaluation
 
-Incluye información sobre:
+The models were evaluated using ROC-AUC, Average Precision, Brier Score, Log Loss, Precision, Recall, F1-Score and confusion matrices.
 
-- Temperatura.
-- Precipitaciones.
-- Viento.
+![Model Evaluation](https://img.shields.io/badge/Model%20Evaluation-F7D5E3?style=flat-square)
+![Classification](https://img.shields.io/badge/Classification-F7D5E3?style=flat-square)
 
-Los datos meteorológicos se obtienen mediante Open-Meteo.
+### 📁 05 — Visualisation & Resource Planning
 
-![Previsión meteorológica](docs/demo/weather.png)
+The results were integrated into a web application where users can explore wildfire risk, compare municipalities, check weather forecasts and simulate the distribution of preventive resources.
 
-### Simulador de distribución de recursos
-
-Herramienta que permite distribuir un número limitado de visitas preventivas entre diferentes municipios en función de su probabilidad histórica mensual de incendio.
-
-El usuario puede seleccionar:
-
-- Mes de planificación.
-- Número de municipios.
-- Número de visitas disponibles.
-
-La asignación utiliza una regla de proporcionalidad y restos mayores, garantizando que el número total de visitas asignadas coincide con los recursos disponibles.
-
-Los resultados pueden exportarse en formato CSV.
-
-![Simulador de recursos](docs/demo/planning.png)
+![Data Visualisation](https://img.shields.io/badge/Data%20Visualisation-E5DAF5?style=flat-square)
+![Geospatial Data](https://img.shields.io/badge/Geospatial%20Data-E5DAF5?style=flat-square)
+![Web Development](https://img.shields.io/badge/Web%20Development-E5DAF5?style=flat-square)
 
 ---
 
-## Resultados de los modelos
+## Application features
 
-### Modelo mensual
+### 01 — Historical Wildfire Observatory
 
-| Modelo | ROC-AUC | AP | Brier Score |
-|---|---:|---:|---:|
-| Prevalencia global | 0,5000 | 0,0764 | 0,0709 |
-| Frecuencia por mes | 0,6626 | 0,1186 | 0,0716 |
-| Municipio + mes | 0,7571 | 0,2048 | 0,0700 |
-| Clima y territorio | 0,7280 | 0,1636 | 0,0717 |
-| Híbrido | 0,7621 | 0,2063 | 0,0709 |
+Interactive map showing historical wildfire records across the 179 municipalities of the Community of Madrid, with municipal information and temporal patterns.
 
-El modelo híbrido obtiene el mayor ROC-AUC y Average Precision de los modelos mensuales comparados, mientras que el modelo basado en municipio y mes presenta el menor Brier Score de esta tabla.
+![Historical Observatory](./docs/demo/home.png)
 
-### Modelo diario
+### 02 — Municipal Profile
 
-| Modelo | ROC-AUC |
-|---|---:|
-| Prevalencia | 0,5000 |
-| Calendario | 0,6691 |
-| Municipio y calendario | 0,7596 |
-| Municipio, calendario y tiempo antecedente | 0,7694 |
+Individual profiles for each municipality, allowing users to compare historical wildfire records with estimated risk probabilities.
 
-Estos resultados corresponden a evaluaciones retrospectivas y requieren validación adicional antes de su aplicación en un entorno operativo real.
+![Municipal Profile](./docs/demo/profile.png)
 
- [Consultar documentación técnica](docs/PAPER_TECNICO.md)
+![Municipal Profile Analysis](./docs/demo/profile2.png)
 
-## Tecnologías utilizadas
+### 03 — Future Climate Scenarios
 
-### Programación y procesamiento de datos
+Exploration of possible changes in wildfire risk between 2027 and 2030 using CMIP6 climate simulations.
 
-- Python
-- NumPy
-- Pandas
-- SciPy
-- OpenPyXL
+![Climate Scenarios](./docs/demo/season.png)
 
-### Machine Learning
+### 04 — Weather Forecast
 
-- Scikit-learn
-- Regresión logística
-- Regularización L2
-- Evaluación y calibración de modelos
+Seven-day weather forecasts for each municipality, including temperature, precipitation and wind data obtained from Open-Meteo.
 
-### Desarrollo web
+![Weather Forecast](./docs/demo/weather.png)
 
-- HTML
-- CSS
-- JavaScript
-- Servidor HTTP en Python
+### 05 — Resource Allocation Simulator
 
-### Datos y formatos
+The simulator distributes a limited number of preventive visits among municipalities based on their historical monthly wildfire probabilities.
 
-- CSV
-- JSON
-- GeoJSON
-- Excel
+Users can select:
 
-### Control de versiones
+- Planning month.
+- Number of municipalities.
+- Number of available preventive visits.
 
-- Git
-- GitHub
+The allocation is calculated using proportional distribution and the largest remainder method, ensuring that the total number of assigned visits matches the available resources.
 
-## Estructura del repositorio
+Results can also be exported as a CSV file.
+
+![Resource Allocation Simulator](./docs/demo/planning.png)
+
+---
+
+## Model results
+
+### Monthly model
+
+| Model | ROC-AUC | AP | Brier Score |
+| :--- | ---: | ---: | ---: |
+| Global prevalence | 0.5000 | 0.0764 | 0.0709 |
+| Monthly frequency | 0.6626 | 0.1186 | 0.0716 |
+| Municipality + month | 0.7571 | 0.2048 | **0.0700** |
+| Climate and territory | 0.7280 | 0.1636 | 0.0717 |
+| Hybrid model | **0.7621** | **0.2063** | 0.0709 |
+
+The hybrid model obtained the highest ROC-AUC and Average Precision, while the municipality and month model obtained the lowest Brier Score.
+
+### Daily model
+
+| Model | ROC-AUC |
+| :--- | ---: |
+| Global prevalence | 0.5000 |
+| Calendar | 0.6691 |
+| Municipality + calendar | 0.7596 |
+| Municipality + calendar + antecedent weather | **0.7694** |
+
+Adding antecedent weather variables improved the ROC-AUC of the daily model.
+
+These results are based on retrospective evaluations. Further validation would be needed before using the models in a real operational environment.
+
+[Technical documentation](./docs/PAPER_TECNICO.md)
+
+---
+
+## Project structure
 
 ```text
-FireRisk-DataMad2026/
+FireRisk-DataMad-2026/
 │
 ├── data/
-│   ├── processed/         # Datos procesados
-│   └── weather/           # Datos meteorológicos
+│   ├── processed/
+│   └── weather/
 │
 ├── docs/
-│   ├── demo/              # Capturas de la aplicación
+│   ├── demo/
 │   ├── FUENTES_DE_DATOS.md
 │   ├── LIMITACIONES.md
 │   ├── PAPER_TECNICO.md
 │   └── PREDICCION_CAMPANAS.md
 │
-├── models/                # Modelos diarios y mensuales
-├── results/               # Métricas y resultados
-├── scripts/               # Scripts de actualización
-├── sources/               # Registros originales EGIF
-├── src/                   # Procesamiento y modelado
-├── tests/                 # Pruebas
+├── models/
+├── results/
+├── scripts/
+├── sources/
+├── src/
+├── tests/
 │
 ├── web/
 │   ├── index.html
@@ -277,82 +217,100 @@ FireRisk-DataMad2026/
 └── README.md
 ```
 
-## Fuentes de datos
+## Data sources
 
-| Fuente | Información |
-|---|---|
-| Comunidad de Madrid | Meteorología, cartografía y población |
-| EGIF - MITECO | Registros históricos de incendios |
-| Open-Meteo | Previsiones meteorológicas |
-| CMIP6 | Simulaciones climáticas |
-| Plan Anual de Incendios Forestales | Zonas de alto riesgo |
+| Source | Data |
+| :--- | :--- |
+| Community of Madrid | Weather, population and geographical data |
+| EGIF — MITECO | Historical wildfire records |
+| Open-Meteo | Weather forecasts |
+| CMIP6 | Climate simulations |
+| Annual Wildfire Plan | High-risk wildfire areas |
 
-- [Portal de Datos Abiertos de la Comunidad de Madrid](https://datos.comunidad.madrid/)
+- [Community of Madrid Open Data Portal](https://datos.comunidad.madrid/)
 - [Open-Meteo](https://open-meteo.com/)
 - [MITECO](https://www.miteco.gob.es/)
 
-📄 [Consultar fuentes y atribuciones completas](docs/FUENTES_DE_DATOS.md)
+[Full list of data sources and attributions](./docs/FUENTES_DE_DATOS.md)
 
-## Instalación y ejecución
+---
 
-### Requisitos
+## Getting started
 
-- Python 3.10 o posterior para ejecutar la demo.
-- Navegador web.
+### Requirements
 
-### Windows
+- Python 3.10 or higher.
+- Web browser.
 
-Ejecutar el archivo:
-
-```bash
-start_windows.bat
-```
-
-También se puede abrir haciendo doble clic sobre el archivo.
-
-### macOS y Linux
+### macOS & Linux
 
 ```bash
 sh start_mac_linux.sh
 ```
 
-### Ejecución manual
+### Windows
+
+Double-click the `start_windows.bat` file.
+
+### Manual execution
 
 ```bash
 python3 app.py
 ```
 
-En Windows también se puede utilizar:
+On Windows, you can also use:
 
 ```bash
 python app.py
 ```
 
-La aplicación estará disponible en:
+Open the application at:
 
-http://127.0.0.1:8501
+[http://127.0.0.1:8501](http://127.0.0.1:8501)
 
-La demostración utiliza la biblioteca estándar de Python y no requiere instalar las dependencias de entrenamiento de los modelos.
+The demo uses Python's standard library, so there is no need to install the model training dependencies.
 
-La actualización de las previsiones meteorológicas requiere conexión a Internet.
+An internet connection is required to update weather forecasts.
 
-## Presentación y documentación
+---
 
-- [Presentación del hackathon (PDF)](FireRisk-DATAMAD-PRESENTACIÓN.pdf)
-- [Presentación del hackathon (PowerPoint)](FireRisk-DATAMAD-PRESENTACIÓN.pptx)
-- [Documento técnico (PDF)](docs/PAPER_TECNICO.pdf)
-- [Metodología de predicción de campañas](docs/PREDICCION_CAMPANAS.md)
-- [Fuentes de datos](docs/FUENTES_DE_DATOS.md)
-- [Limitaciones](docs/LIMITACIONES.md)
+## Documentation
 
-## Impacto potencial
+- [DataMad presentation (PDF)](./FireRisk-DATAMAD-PRESENTACIÓN.pdf)
+- [DataMad presentation (PowerPoint)](./FireRisk-DATAMAD-PRESENTACIÓN.pptx)
+- [Technical report](./docs/PAPER_TECNICO.pdf)
+- [Climate prediction methodology](./docs/PREDICCION_CAMPANAS.md)
+- [Data sources](./docs/FUENTES_DE_DATOS.md)
+- [Limitations](./docs/LIMITACIONES.md)
 
-FireRisk Madrid busca demostrar cómo la ingeniería de datos y la inteligencia artificial pueden contribuir a la protección del medioambiente.
+## Technologies
 
-La plataforma pretende facilitar:
+**Programming & Data Processing**
 
-- La identificación de zonas prioritarias.
-- La planificación de actuaciones preventivas.
-- Una distribución más eficiente de los recursos.
-- La interpretación de información ambiental.
-- La toma de decisiones fundamentada en datos.
+`Python` · `Pandas` · `NumPy` · `SciPy` · `OpenPyXL`
+
+**Machine Learning**
+
+`Scikit-learn` · `Logistic Regression` · `L2 Regularisation` · `Model Evaluation`
+
+**Web Development**
+
+`HTML` · `CSS` · `JavaScript` · `Python HTTP Server`
+
+**Data Formats & Version Control**
+
+`CSV` · `JSON` · `GeoJSON` · `Excel` · `Git` · `GitHub`
+
+---
+
+## Potential impact
+
+With this project, we wanted to explore how data engineering and machine learning can be applied to an environmental problem.
+
+FireRisk Madrid could help identify priority areas, improve preventive planning and make environmental data easier to understand.
+
+## Credits & License
+
+Team project from DataMad 2026.
+
+[Original repository](https://github.com/alejandracostag/FireRisk-DataMad-2026) · [MIT License](./LICENSE)
